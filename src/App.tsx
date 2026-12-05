@@ -32,6 +32,8 @@ import { Problem as Problem3_5 } from './topics/03-component-composition/05-seni
 import { Problem as ProblemCarousel } from './topics/03-component-composition/06-children-challenge/01-carousel/Problem';
 import { Problem as ProblemAccordion } from './topics/03-component-composition/06-children-challenge/02-accordion/Problem';
 import { Problem as ProblemTimeline } from './topics/03-component-composition/06-children-challenge/03-timeline/Problem';
+import { Problem as Problem3_9 } from './topics/03-component-composition/07-performance-composition-hub/Problem';
+import { Problem as Problem3_10 } from './topics/03-component-composition/08-incident-command-center/Problem';
 
 // Chapter 4 imports
 import { Problem as Problem4_1 } from './topics/04-state-architecture/01-dual-context-decoupling/Problem';
@@ -65,18 +67,22 @@ import { Solution as Solution8_2 } from './topics/08-error-boundaries/02-async-e
 import { Problem as Problem8_3 } from './topics/08-error-boundaries/03-reset-keys-recovery/Problem';
 import { Solution as Solution8_3 } from './topics/08-error-boundaries/03-reset-keys-recovery/Solution';
 
+// Chapter 9 imports (Exam Simulation)
+import { Problem as Problem9_1 } from './topics/09-exam-simulation/01-exam-tabs-suspense/Problem';
+
 type ViewMode1_1 = 'problem' | 'solution-deferred' | 'solution-transition';
 type ViewMode = 'problem' | 'solution';
 
 export default function App() {
-  const [activeChapter, setActiveChapter] = useState<1 | 2 | 3 | 4 | 5 | 6 | 8>(3);
+  const [activeChapter, setActiveChapter] = useState<1 | 2 | 3 | 4 | 5 | 6 | 8 | 9>(9);
   const [activeChallenge1, setActiveChallenge1] = useState<'1.1' | '1.2' | '1.3'>('1.3');
   const [activeChallenge2, setActiveChallenge2] = useState<'2.1' | '2.2' | '2.3'>('2.3');
-  const [activeChallenge3, setActiveChallenge3] = useState<'3.1' | '3.2' | '3.3' | '3.4' | '3.5' | '3.6' | '3.7' | '3.8'>('3.8');
+  const [activeChallenge3, setActiveChallenge3] = useState<'3.1' | '3.2' | '3.3' | '3.4' | '3.5' | '3.6' | '3.7' | '3.8' | '3.9' | '3.10'>('3.10');
   const [activeChallenge4, setActiveChallenge4] = useState<'4.1' | '4.2' | '4.3'>('4.1');
   const [activeChallenge5, setActiveChallenge5] = useState<'5.1' | '5.2' | '5.3'>('5.1');
   const [activeChallenge6, setActiveChallenge6] = useState<'6.1' | '6.2' | '6.3'>('6.1');
   const [activeChallenge8, setActiveChallenge8] = useState<'8.1' | '8.2' | '8.3'>('8.1');
+  const [activeChallenge9, setActiveChallenge9] = useState<'9.1'>('9.1');
 
   const [viewMode1_1, setViewMode1_1] = useState<ViewMode1_1>('problem');
   const [viewMode1_2, setViewMode1_2] = useState<ViewMode>('problem');
@@ -179,6 +185,12 @@ export default function App() {
             >
               8. Error Boundaries & Fault Tolerance
             </button>
+            <button
+              className={`nav-tab ${activeChapter === 9 ? 'active' : ''}`}
+              onClick={() => setActiveChapter(9)}
+            >
+              🎓 9. Exam Simulation
+            </button>
           </div>
 
           <div
@@ -213,6 +225,7 @@ export default function App() {
           {activeChapter === 5 && 'Advanced & Server-Rendering Hooks'}
           {activeChapter === 6 && 'Form Architecture & Schema Validation'}
           {activeChapter === 8 && 'Error Boundaries & Fault Tolerance'}
+          {activeChapter === 9 && 'Official Certification Exam Simulation'}
         </strong>
 
         <div className="challenge-nav" style={{ marginLeft: 'auto' }}>
@@ -312,6 +325,18 @@ export default function App() {
               >
                 ⏱️ 3.8 Reto: Timeline
               </button>
+              <button
+                className={`nav-tab ${activeChallenge3 === '3.9' ? 'active' : ''}`}
+                onClick={() => setActiveChallenge3('3.9')}
+              >
+                🔥 3.9 Performance Lab
+              </button>
+              <button
+                className={`nav-tab ${activeChallenge3 === '3.10' ? 'active' : ''}`}
+                onClick={() => setActiveChallenge3('3.10')}
+              >
+                🚨 3.10 Command Center
+              </button>
             </>
           )}
 
@@ -403,6 +428,17 @@ export default function App() {
                 onClick={() => setActiveChallenge8('8.3')}
               >
                 8.3 Reset Keys Recovery
+              </button>
+            </>
+          )}
+
+          {activeChapter === 9 && (
+            <>
+              <button
+                className={`nav-tab ${activeChallenge9 === '9.1' ? 'active' : ''}`}
+                onClick={() => setActiveChallenge9('9.1')}
+              >
+                🎓 9.1 Exam: Tabs & Suspense
               </button>
             </>
           )}
@@ -888,6 +924,60 @@ export default function App() {
             </>
           )}
 
+          {activeChapter === 3 && activeChallenge3 === '3.9' && (
+            <>
+              <div className="sidebar-card">
+                <h3>🛰️ Reto 3.9: Performance & Composition</h3>
+                <p>
+                  Construye un centro de control operativo con las APIs de composición dinámica y hooks de optimización concurrente.
+                </p>
+                <ul style={{ paddingLeft: '1.2rem', margin: '0.5rem 0', fontSize: '0.85rem' }}>
+                  <li><strong>React.Children & cloneElement:</strong> Pestañas dinámicas e inyección de props.</li>
+                  <li><strong>useTransition:</strong> Navegación no-bloqueante entre paneles con <code>isPending</code>.</li>
+                  <li><strong>useOptimistic & React.memo:</strong> Despliegues inmediatos sin re-renders fantasma.</li>
+                  <li><strong>useDeferredValue & useMemo:</strong> Búsqueda sobre 3,000 registros con cálculo agregado.</li>
+                  <li><strong>Suspense & use(promise):</strong> Telemetría en vivo con React 19 nativo.</li>
+                </ul>
+              </div>
+
+              <div className="sidebar-card">
+                <h3>📁 Archivo a Editar</h3>
+                <p>
+                  <code style={{ fontSize: '0.8rem', wordBreak: 'break-all' }}>
+                    src/topics/03-component-composition/07-performance-composition-hub/Problem.tsx
+                  </code>
+                </p>
+              </div>
+            </>
+          )}
+
+          {activeChapter === 3 && activeChallenge3 === '3.10' && (
+            <>
+              <div className="sidebar-card">
+                <h3>🚨 Reto 3.10: Command & FinOps</h3>
+                <p>
+                  Lienzo en blanco para dominar desde cero los casos borde de composición, concurrencia y optimización.
+                </p>
+                <ul style={{ paddingLeft: '1.2rem', margin: '0.5rem 0', fontSize: '0.85rem' }}>
+                  <li><strong>Fallback Derivado:</strong> Soportar vista condicional ocultándose sin <code>useEffect</code>.</li>
+                  <li><strong>Transición Pura:</strong> Indicador en tab clickeado sin leer <code>useRef</code> en render.</li>
+                  <li><strong>Upsert Optimista:</strong> Crear, reintentar fallidos (<code>inc-2</code>) y limpiar sin keys duplicadas.</li>
+                  <li><strong>useCallback [] & memo:</strong> Cero re-renders de tarjetas existentes tras <code>await</code>.</li>
+                  <li><strong>Deferred & Métricas:</strong> Búsqueda case-insensitive real + promedio sin <code>NaN</code>.</li>
+                </ul>
+              </div>
+
+              <div className="sidebar-card">
+                <h3>📁 Archivos del Reto</h3>
+                <p>
+                  <code style={{ fontSize: '0.8rem', wordBreak: 'break-all' }}>
+                    src/topics/03-component-composition/08-incident-command-center/Problem.tsx
+                  </code>
+                </p>
+              </div>
+            </>
+          )}
+
           {activeChapter === 4 && activeChallenge4 === '4.1' && (
             <>
               <div className="sidebar-card">
@@ -1329,6 +1419,32 @@ export default function App() {
               </div>
             </>
           )}
+
+          {activeChapter === 9 && activeChallenge9 === '9.1' && (
+            <>
+              <div className="sidebar-card">
+                <h3>🎓 Simulacro 9.1: Exam Tabs</h3>
+                <p>
+                  Réplica fiel del ejercicio de examen (<code>exam.md</code>) en lienzo en blanco con <code>&lt;Suspense&gt;</code> externo.
+                </p>
+                <ul style={{ paddingLeft: '1.2rem', margin: '0.5rem 0', fontSize: '0.85rem' }}>
+                  <li><strong>Children + Context + cloneElement:</strong> Combina las 3 APIs recomendadas por el examen.</li>
+                  <li><strong>Suspense Externo:</strong> Evita desmontar la barra de <code>&lt;Tabs&gt;</code> usando <code>useTransition</code>.</li>
+                  <li><strong>Children Heterogéneos:</strong> Soporta strings, números (<code>0</code>), HTML, componentes con estado y async.</li>
+                  <li><strong>Índice Derivado:</strong> Resuelve condicionales y <code>defaultTab</code> fuera de rango sin <code>useEffect</code>.</li>
+                </ul>
+              </div>
+
+              <div className="sidebar-card">
+                <h3>📁 Archivo a Editar</h3>
+                <p>
+                  <code style={{ fontSize: '0.8rem', wordBreak: 'break-all' }}>
+                    src/topics/09-exam-simulation/01-exam-tabs-suspense/Problem.tsx
+                  </code>
+                </p>
+              </div>
+            </>
+          )}
         </aside>
 
         {/* Right Canvas: Active Component Workspace */}
@@ -1600,6 +1716,18 @@ export default function App() {
           {activeChapter === 3 && activeChallenge3 === '3.8' && (
             <div className="canvas-content" style={{ padding: '1rem 0' }}>
               <ProblemTimeline />
+            </div>
+          )}
+
+          {activeChapter === 3 && activeChallenge3 === '3.9' && (
+            <div className="canvas-content" style={{ padding: '1rem 0' }}>
+              <Problem3_9 />
+            </div>
+          )}
+
+          {activeChapter === 3 && activeChallenge3 === '3.10' && (
+            <div className="canvas-content" style={{ padding: '1rem 0' }}>
+              <Problem3_10 />
             </div>
           )}
 
@@ -1925,6 +2053,12 @@ export default function App() {
               {viewMode8_3 === 'problem' && <Problem8_3 />}
               {viewMode8_3 === 'solution' && <Solution8_3 />}
             </>
+          )}
+
+          {activeChapter === 9 && activeChallenge9 === '9.1' && (
+            <div className="canvas-content" style={{ padding: '1rem 0' }}>
+              <Problem9_1 />
+            </div>
           )}
         </section>
       </main>
